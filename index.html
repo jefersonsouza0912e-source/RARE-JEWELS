@@ -8,6 +8,89 @@
 <style>
 :root{--gold:#c8a96b;--black:#080808;--panel:#141414;--cream:#f5f0e7}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:var(--cream);font-family:Montserrat,Arial,sans-serif}header{position:sticky;top:0;z-index:5;background:#080808ed;border-bottom:1px solid #332a1d}.nav{max-width:1200px;margin:auto;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}.brand{font:600 30px 'Cormorant Garamond',serif;letter-spacing:5px;color:var(--gold)}nav{display:flex;gap:25px;font-size:10px;letter-spacing:2px;text-transform:uppercase}a{color:inherit;text-decoration:none}.hero{text-align:center;padding:76px 20px 55px;background:linear-gradient(#080808bb,#080808bb),url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1800') center/cover}.eyebrow{color:var(--gold);letter-spacing:4px;font-size:10px}.hero h1{font:500 clamp(42px,7vw,76px) 'Cormorant Garamond',serif;margin:15px 0}.hero p,.sub{color:#c4bdb2;font-size:13px}.section{max-width:1200px;margin:auto;padding:55px 5%}.head{text-align:center;margin-bottom:30px}.head h2{font:500 42px 'Cormorant Garamond',serif;margin:0 0 8px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.product{background:var(--panel);border:1px solid #29231a;padding-bottom:18px}.product img{display:block;width:100%;height:245px;object-fit:cover;background:#222}.info{padding:15px 15px 0}.type{font-size:9px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}.product h3{font:500 22px 'Cormorant Garamond',serif;margin:8px 0}.price{color:var(--gold);font-size:15px;font-weight:600}.add{margin-top:13px;width:100%;border:1px solid var(--gold);background:transparent;color:var(--cream);padding:11px;letter-spacing:1px;text-transform:uppercase;font-size:9px;cursor:pointer}.add:hover{background:var(--gold);color:#090909}.cart{position:fixed;right:18px;bottom:18px;z-index:8;background:var(--gold);color:#080808;padding:14px 18px;border:0;cursor:pointer;font-weight:600}.cartbox{display:none;position:fixed;right:18px;bottom:75px;z-index:8;width:min(360px,calc(100vw - 36px));max-height:65vh;overflow:auto;background:#171717;border:1px solid var(--gold);padding:18px}.cartbox.open{display:block}.cartline{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #333;font-size:12px}.total{padding:14px 0;color:var(--gold);font-weight:600}footer{text-align:center;padding:40px 15px;border-top:1px solid #302719;color:#9b8b6e;font-size:10px;letter-spacing:4px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product img{height:210px}nav{gap:12px;font-size:9px}.brand{font-size:23px}}@media(max-width:480px){.product img{height:160px}.info{padding:11px 10px 0}.product h3{font-size:19px}.section{padding:38px 4%}}
+/* MODERNIZACAO RARE JEWELS */
+body{
+  background:#080808;
+  color:#f5f0e7;
+  font-family:Montserrat,Arial,sans-serif;
+}
+header{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:rgba(8,8,8,.96);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid #c8a96b;
+}
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:18px;
+  padding:18px 24px;
+}
+.brand{
+  color:#c8a96b;
+  font-family:"Cormorant Garamond",serif;
+  font-size:28px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+nav a{
+  color:#f5f0e7;
+  text-decoration:none;
+  padding:10px;
+  transition:.3s;
+}
+nav a:hover{
+  color:#c8a96b;
+}
+.hero{
+  padding:75px 24px;
+  text-align:center;
+}
+.hero h1{
+  color:#c8a96b;
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(32px,5vw,58px);
+}
+.section{
+  padding:45px 24px;
+}
+.section h2{
+  color:#c8a96b;
+  font-family:"Cormorant Garamond",serif;
+  font-size:32px;
+}
+button{
+  cursor:pointer;
+  transition:.3s;
+}
+button:hover{
+  transform:translateY(-2px);
+  filter:brightness(1.15);
+}
+img{
+  max-width:100%;
+}
+@media(max-width:600px){
+  .nav{
+    padding:14px;
+    justify-content:center;
+  }
+  nav{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+  .hero{
+    padding:45px 16px;
+  }
+  .section{
+    padding:30px 14px;
+  }
+}
 </style>
 </head>
 <body>
