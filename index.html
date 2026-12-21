@@ -1,19 +1,74 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RARE JEWELS | Joias de Luxo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--gold:#c8a96b;--black:#080808;--panel:#141414;--cream:#f5f0e7}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:var(--cream);font-family:Montserrat,Arial,sans-serif}header{position:sticky;top:0;z-index:5;background:#080808ed;border-bottom:1px solid #332a1d}.nav{max-width:1200px;margin:auto;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}.brand{font:600 30px 'Cormorant Garamond',serif;letter-spacing:5px;color:var(--gold)}nav{display:flex;gap:25px;font-size:10px;letter-spacing:2px;text-transform:uppercase}a{color:inherit;text-decoration:none}.hero{text-align:center;padding:76px 20px 55px;background:linear-gradient(#080808bb,#080808bb),url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1800') center/cover}.eyebrow{color:var(--gold);letter-spacing:4px;font-size:10px}.hero h1{font:500 clamp(42px,7vw,76px) 'Cormorant Garamond',serif;margin:15px 0}.hero p,.sub{color:#c4bdb2;font-size:13px}.section{max-width:1200px;margin:auto;padding:55px 5%}.head{text-align:center;margin-bottom:30px}.head h2{font:500 42px 'Cormorant Garamond',serif;margin:0 0 8px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.product{background:var(--panel);border:1px solid #29231a;padding-bottom:18px}.product img{display:block;width:100%;height:245px;object-fit:cover;background:#222}.info{padding:15px 15px 0}.type{font-size:9px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}.product h3{font:500 22px 'Cormorant Garamond',serif;margin:8px 0}.price{color:var(--gold);font-size:15px;font-weight:600}.add{margin-top:13px;width:100%;border:1px solid var(--gold);background:transparent;color:var(--cream);padding:11px;letter-spacing:1px;text-transform:uppercase;font-size:9px;cursor:pointer}.add:hover{background:var(--gold);color:#090909}.cart{position:fixed;right:18px;bottom:18px;z-index:8;background:var(--gold);color:#080808;padding:14px 18px;border:0;cursor:pointer;font-weight:600}.cartbox{display:none;position:fixed;right:18px;bottom:75px;z-index:8;width:min(360px,calc(100vw - 36px));max-height:65vh;overflow:auto;background:#171717;border:1px solid var(--gold);padding:18px}.cartbox.open{display:block}.cartline{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #333;font-size:12px}.total{padding:14px 0;color:var(--gold);font-weight:600}footer{text-align:center;padding:40px 15px;border-top:1px solid #302719;color:#9b8b6e;font-size:10px;letter-spacing:4px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product img{height:210px}nav{gap:12px;font-size:9px}.brand{font-size:23px}}@media(max-width:480px){.product img{height:160px}.info{padding:11px 10px 0}.product h3{font-size:19px}.section{padding:38px 4%}}
-</style></head><body>
+</style>
+</head>
+<body>
 <header><div class="nav"><a class="brand" href="#">RARE JEWELS</a><nav><a href="#inicio">Início</a><a href="#colecao">Coleções</a><a href="#essencia">Nossa essência</a></nav></div></header>
 <section class="hero" id="inicio"><div class="eyebrow">ELEGÂNCIA ATEMPORAL</div><h1>Joias que contam histórias</h1><p>Peças especiais para momentos inesquecíveis.</p></section>
-<main class="section" id="colecao"><div class="head"><h2>Nossa coleção</h2><p class="sub">16 peças selecionadas, cada uma com uma fotografia exclusiva.</p></div><div class="grid" id="products"></div></main>
+<main class="section" id="colecao"><div class="head"><h2>Nossa coleção</h2><p class="sub">50 peças selecionadas, cada uma com uma fotografia exclusiva.</p></div><div class="grid" id="products"></div></main>
 <section class="section" id="essencia"><div class="head"><h2>Nossa essência</h2><p class="sub">Beleza, delicadeza e sofisticação em cada detalhe.</p></div></section>
 <button class="cart" id="cartButton">SACOLA (<span id="count">0</span>)</button><aside class="cartbox" id="cartBox"><h3>Sua sacola</h3><div id="cartItems">Sua sacola está vazia.</div><div class="total" id="total">Total: R$ 0,00</div></aside><footer>RARE BY NATURE · RARE JEWELS</footer>
 <script>
-const products = [["Anel Solitário Aurora", "Anéis", "R$ 389,00", "photo-1605100804763-247f67b3557e"], ["Anel Aliança Dourada", "Anéis", "R$ 529,00", "photo-1603561596112-0a132b757442"], ["Anel Prata Elegance", "Anéis", "R$ 219,00", "photo-1599643478518-a784e5dc4c8f"], ["Anel Pedra Azul", "Anéis", "R$ 649,00", "photo-1611652022419-a9419f74343d"], ["Colar Ponto de Luz", "Colares", "R$ 279,00", "photo-1617038220319-276d3cfab638"], ["Colar Gota Dourada", "Colares", "R$ 459,00", "photo-1569397288884-4d43d6738fbd"], ["Colar Coração", "Colares", "R$ 319,00", "photo-1611085583191-a3b181a88401"], ["Colar Riviera", "Colares", "R$ 1.290,00", "photo-1611591437281-460bfbe1220a"], ["Brinco Argola Clássica", "Brincos", "R$ 189,00", "photo-1535632066927-ab7c9ab60908"], ["Brinco Cristal", "Brincos", "R$ 349,00", "photo-1630019852942-f89202989a59"], ["Brinco Pérola", "Brincos", "R$ 229,00", "photo-1617038260897-41a1f14a8ca0"], ["Brinco Festa", "Brincos", "R$ 579,00", "photo-1573408301185-9146fe634ad0"], ["Pulseira Elos", "Pulseiras", "R$ 399,00", "photo-1573408301185-9146fe634ad0"], ["Pulseira Delicada", "Pulseiras", "R$ 259,00", "photo-1778000000743-87e855360c51"], ["Pulseira Riviera Luxo", "Pulseiras", "R$ 1.590,00", "photo-1763029513623-37d488cb97b1"], ["Pulseira Dourada", "Pulseiras", "R$ 489,00", "photo-1602751584552-8ba73aad10e1"]].map(p=>[p[0],p[1],p[2],"https://images.unsplash.com/"+p[3]+"?auto=format&fit=crop&w=800&q=85"]);
+const products = [
+["Anel Solitário Aurora","Anéis","R$ 389,00","1605100804763-247f67b3557e"],
+["Anel Aliança Dourada","Anéis","R$ 529,00","1603561596112-0a132b757442"],
+["Anel Prata Elegance","Anéis","R$ 219,00","1599643478518-a784e5dc4c8f"],
+["Anel Pedra Azul","Anéis","R$ 649,00","1611652022419-a9419f74343d"],
+["Colar Ponto de Luz","Colares","R$ 279,00","1617038220319-276d3cfab638"],
+["Colar Gota Dourada","Colares","R$ 459,00","1569397288884-4d43d6738fbd"],
+["Colar Coração","Colares","R$ 319,00","1611085583191-a3b181a88401"],
+["Colar Riviera","Colares","R$ 1.290,00","1611591437281-460bfbe1220a"],
+["Brinco Argola Clássica","Brincos","R$ 189,00","1535632066927-ab7c9ab60908"],
+["Brinco Cristal","Brincos","R$ 349,00","1630019852942-f89202989a59"],
+["Brinco Pérola","Brincos","R$ 229,00","1617038260897-41a1f14a8ca0"],
+["Brinco Festa","Brincos","R$ 579,00","1573408301185-9146fe634ad0"],
+["Pulseira Elos","Pulseiras","R$ 399,00","1781901727793-e012af82b6d5"],
+["Pulseira Delicada","Pulseiras","R$ 259,00","1778000000743-87e855360c51"],
+["Pulseira Riviera Luxo","Pulseiras","R$ 1.590,00","1758995115643-1e8348bfde39"],
+["Pulseira Dourada","Pulseiras","R$ 489,00","1602751584552-8ba73aad10e1"],
+["Anel Esmeralda Imperial","Anéis","R$ 799,00","1705326455036-0fab8ecba04d"],
+["Anel Safira Real","Anéis","R$ 899,00","1627293501081-a1f856f447b4"],
+["Anel Sol e Lua","Anéis","R$ 429,00","1717605876902-1c08852ea243"],
+["Anel Eternity Cristal","Anéis","R$ 689,00","1793054733083-542f5c2d2e42"],
+["Anel Pérola Barroca","Anéis","R$ 549,00","1783541507490-edb026e2a961"],
+["Anel Ouro Rosé","Anéis","R$ 739,00","1787769498925-0b42b686d51b"],
+["Anel Vintage Filigrana","Anéis","R$ 629,00","1758995115445-c91788f5aa24"],
+["Anel Diamante Oval","Anéis","R$ 1.290,00","1758995115842-e90d363a640c"],
+["Colar Medalha Dourada","Colares","R$ 369,00","1650453943832-dc4d8e26acd5"],
+["Colar Pérolas Clássico","Colares","R$ 599,00","1758995115560-59c10d6cc28f"],
+["Colar Gota Safira","Colares","R$ 679,00","1786052337721-e41661088cef"],
+["Colar Flor de Ouro","Colares","R$ 489,00","1777286492764-456e3530e34c"],
+["Colar Corrente Cartier","Colares","R$ 429,00","1758995115682-1452a1a9e35b"],
+["Colar Coração Relicário","Colares","R$ 559,00","1758995115857-2de1eb6283d0"],
+["Colar Azul Royal","Colares","R$ 849,00","1767921482419-d2d255b5b700"],
+["Brinco Pérola Barroca","Brincos","R$ 329,00","1748679451184-97ddab571605"],
+["Brinco Argola Pavê","Brincos","R$ 449,00","1721103418236-3e314539f849"],
+["Brinco Gota Rubi","Brincos","R$ 529,00","1778182544519-47e71398c6fb"],
+["Brinco Sol Dourado","Brincos","R$ 299,00","1705326454933-9685fc6888e1"],
+["Brinco Esmeralda","Brincos","R$ 649,00","1792496834656-aaf0563e7e81"],
+["Brinco Flor Vintage","Brincos","R$ 389,00","1769078595478-5f756986b818"],
+["Brinco Diamante Negro","Brincos","R$ 579,00","1771173652661-8245a9d94095"],
+["Brinco Mini Ponto de Luz","Brincos","R$ 249,00","1775135946288-ab8f63edff52"],
+["Pulseira Charms Delicados","Pulseiras","R$ 359,00","1708220040823-7171b8369b38"],
+["Pulseira Ouro Clássica","Pulseiras","R$ 569,00","1625792508300-0e1f913a3a50"],
+["Pulseira Riviera Azul","Pulseiras","R$ 1.190,00","1786052352130-7d89588d9bcf"],
+["Pulseira Cuff Imperial","Pulseiras","R$ 729,00","1708390072491-a4f2a9188c16"],
+["Pulseira Pérolas do Mar","Pulseiras","R$ 419,00","1786052349851-419b147f63be"],
+["Pulseira Bangle Texturizada","Pulseiras","R$ 519,00","1511745564573-fec5d8b7e907"],
+["Conjunto Aurora","Conjuntos","R$ 899,00","1787769500023-197fa5921f43"],
+["Conjunto Flor de Lis","Conjuntos","R$ 1.290,00","1601121141461-9d6647bca1ed"],
+["Conjunto Pérola Elegance","Conjuntos","R$ 1.090,00","1758995115659-06a6cb5787eb"],
+["Conjunto Safira Real","Conjuntos","R$ 1.490,00","1786052337988-4d580411529d"],
+["Conjunto Rubi Imperial","Conjuntos","R$ 1.390,00","1708739300121-b5a26a3a5928"]
+].map(p=>[p[0],p[1],p[2],"https://images.unsplash.com/photo-"+p[3]+"?auto=format&fit=crop&w=800&q=85"]);
 const money=s=>Number(s.replace("R$ ","").replace(".","").replace(",","."));
 const fmt=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const grid=document.getElementById("products");
@@ -21,4 +76,5 @@ products.forEach((p,i)=>{const card=document.createElement("article");card.class
 const bag=[];const box=document.getElementById("cartBox");document.getElementById("cartButton").onclick=()=>box.classList.toggle("open");
 document.addEventListener("click",e=>{if(e.target.matches(".add")){bag.push(Number(e.target.dataset.id));render()}});
 function render(){document.getElementById("count").textContent=bag.length;const area=document.getElementById("cartItems");area.innerHTML="";let total=0;const counts={};bag.forEach(i=>counts[i]=(counts[i]||0)+1);Object.keys(counts).forEach(k=>{const p=products[k],sub=money(p[2])*counts[k];total+=sub;const line=document.createElement("div");line.className="cartline";line.textContent=p[0]+" × "+counts[k]+" — "+fmt(sub);area.appendChild(line)});if(!bag.length)area.textContent="Sua sacola está vazia.";document.getElementById("total").textContent="Total: "+fmt(total)}
-</script></body></html>
+</script>
+</body></html>
